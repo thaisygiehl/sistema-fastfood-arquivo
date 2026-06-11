@@ -1,0 +1,63 @@
+from gerenciar_cliente import GerenciadorCliente
+from pedido import Pedido
+
+class menu:
+    produto = Pedido()
+    cliente = GerenciadorCliente(produto)
+
+    while True:
+        largura=60
+        print("-"*largura)
+        print("~~~~~~~~~ SISTEMA DA LOJA ~~~~~~~~~".center(largura))
+        print("-"*largura)
+        print("[1] Cadastrar cliente\n"
+            "[2] Fazer login\n"
+            "[3] Adicionar produto\n"
+            "[4] Fazer pedido\n"
+            "[5] Históricos de compras da loja\n"
+            "[6] Histórico de compras do cliente logado\n"
+            "[7] Excluir cadastro de cliente\n"
+            "[8] Mostrar dados clientes\n"
+            "[9] Alterar produtos\n"
+            "[10] Sair")
+        print("-"*largura)
+        opcao = int(input("Digite a sua opção: "))
+        print("-"*largura)
+        match opcao:
+            case 1:
+                cliente.cadastrar_cliente()
+
+            case 2:
+                cliente.logar_cliente()
+
+            case 3:
+                produto.cadastrar_produto()
+
+            case 4:
+                produto.mostrar_produtos()
+                cliente.fazer_compra()  
+            
+            case 5: 
+                produto.historico_compra_loja(cliente)
+
+            case 6:
+                cliente.historico_compra_cliente()
+
+            case 7:
+                cliente.mostrar_clientes()
+                cliente.excluir_cliente()
+        
+            case 8:
+                cliente.mostrar_clientes()
+
+            case 9:
+                produto.alterar_produto()
+
+            case 10:
+                cliente.salvar_clientes()
+                print("Sistema fechado!")
+                break
+
+            case _:
+                print("Opção Inválida")
+menu()
